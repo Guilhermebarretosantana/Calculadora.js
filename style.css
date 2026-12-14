@@ -1,0 +1,139 @@
+:root {
+  --fundo: #dfe5e1;
+  --corpo: #2f3a4a;
+  --corpo-borda: #232c39;
+  --visor: #c9d8b6;
+  --visor-texto: #1f2a1c;
+  --tecla: #44546a;
+  --tecla-hover: #51637c;
+  --operador: #e0a33a;
+  --operador-hover: #ecb454;
+  --apagar: #b85c4a;
+  --apagar-hover: #c76d5a;
+  --igual: #3f8f7b;
+  --igual-hover: #4aa28c;
+  --texto-tecla: #f3f5f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--fundo);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  padding: 16px;
+}
+
+.calculadora {
+  width: 100%;
+  max-width: 340px;
+  background: var(--corpo);
+  border: 2px solid var(--corpo-borda);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 6px 0 var(--corpo-borda), 0 18px 30px rgba(35, 44, 57, 0.35);
+}
+
+/* Visor: estilo calculadora de bolso (LCD) */
+.visor {
+  background: var(--visor);
+  color: var(--visor-texto);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  text-align: right;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.25);
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.historico {
+  min-height: 20px;
+  font-size: 0.95rem;
+  opacity: 0.65;
+}
+
+.valor {
+  font-family: "Courier New", monospace;
+  font-size: 2.4rem;
+  font-weight: bold;
+  line-height: 1.2;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Teclado */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tecla {
+  height: 62px;
+  border: none;
+  border-radius: 12px;
+  background: var(--tecla);
+  color: var(--texto-tecla);
+  font-family: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.08s, box-shadow 0.08s, background 0.15s;
+}
+
+.tecla:hover {
+  background: var(--tecla-hover);
+}
+
+/* Efeito de tecla sendo pressionada */
+.tecla:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.3);
+}
+
+.tecla:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.tecla.operador {
+  background: var(--operador);
+  color: #2b2210;
+}
+.tecla.operador:hover {
+  background: var(--operador-hover);
+}
+
+.tecla.apagar {
+  background: var(--apagar);
+}
+.tecla.apagar:hover {
+  background: var(--apagar-hover);
+}
+
+.tecla.igual {
+  background: var(--igual);
+}
+.tecla.igual:hover {
+  background: var(--igual-hover);
+}
+
+@media (max-width: 360px) {
+  .tecla {
+    height: 54px;
+    font-size: 1.2rem;
+  }
+  .valor {
+    font-size: 2rem;
+  }
+}
