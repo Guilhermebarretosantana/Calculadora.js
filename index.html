@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculadora">
+    <div class="visor">
+      <div class="historico" id="historico"></div>
+      <div class="valor" id="valor">0</div>
+    </div>
+
+    <div class="teclado">
+      <button class="tecla apagar" data-acao="limpar">C</button>
+      <button class="tecla apagar" data-acao="voltar">&#9003;</button>
+      <button class="tecla operador" data-operador="%">%</button>
+      <button class="tecla operador" data-operador="/">&divide;</button>
+
+      <button class="tecla" data-numero="7">7</button>
+      <button class="tecla" data-numero="8">8</button>
+      <button class="tecla" data-numero="9">9</button>
+      <button class="tecla operador" data-operador="*">&times;</button>
+
+      <button class="tecla" data-numero="4">4</button>
+      <button class="tecla" data-numero="5">5</button>
+      <button class="tecla" data-numero="6">6</button>
+      <button class="tecla operador" data-operador="-">&minus;</button>
+
+      <button class="tecla" data-numero="1">1</button>
+      <button class="tecla" data-numero="2">2</button>
+      <button class="tecla" data-numero="3">3</button>
+      <button class="tecla operador" data-operador="+">+</button>
+
+      <button class="tecla" data-numero="0">0</button>
+      <button class="tecla" data-numero=".">,</button>
+      <button class="tecla operador" data-operador="**">x<sup>y</sup></button>
+      <button class="tecla igual" data-acao="igual">=</button>
+    </div>
+  </main>
+
+  <!-- Crie o script.js com a sua lógica -->
+  <script src="Calculadora.js"></script>
+</body>
+</html>
